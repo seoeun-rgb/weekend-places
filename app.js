@@ -2,7 +2,59 @@ const regionsEl = document.getElementById("regions");
 const cardsEl = document.getElementById("cards");
 const statusEl = document.getElementById("status");
 
+const css = getComputedStyle(document.documentElement);
+const COLOR = {
+  base: css.getPropertyValue("--khaki").trim(),
+  dark: css.getPropertyValue("--khaki-dark").trim(),
+};
+
 let data = { regions: [], places: [] };
+let map = null;
+let markerLayer = null;
+let markers = new Map(); // place.name -> { marker, card }
+let activeName = null;
+
+function initMap() {
+  if (typeof L === "undefined") {
+    document.getElementById("map").textContent =
+      "지도를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.";
+    return;
+  }
+  map = L.map("map", { scrollWheelZoom: false }).setView([36.3, 128], 7);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 18,
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  }).addTo(map);
+  markerLayer = L.layerGroup().addTo(map);
+}
+
+function markerStyle(active) {
+  return {
+    radius: active ? 11 : 8,
+    color: "#fff",
+    weight: 2,
+    fillColor: active ? COLOR.dark : COLOR.base,
+    fillOpacity: 1,
+  };
+}
+
+function setActive(name, { pan } = {}) {
+  activeName = name;
+  markers.forEach((entry, key) => {
+    const on = key === name;
+    entry.card.classList.toggle("active", on);
+    if (entry.marker) {
+      entry.marker.setStyle(markerStyle(on));
+      if (on) entry.marker.bringToFront();
+    }
+  });
+  const entry = markers.get(name);
+  if (entry && entry.marker && map) {
+    if (pan) map.flyTo(entry.marker.getLatLng(), Math.max(map.getZoom(), 13), { duration: 0.6 });
+    entry.marker.openPopup();
+  }
+}
 
 function renderRegions(selected) {
   regionsEl.replaceChildren();
@@ -17,8 +69,49 @@ function renderRegions(selected) {
   });
 }
 
-function renderCards(region) {
+function buildCard(p) {
+  const card = document.createElement("article");
+  card.className = "card";
+  card.tabIndex = 0;
+
+  const kind = document.createElement("span");
+  kind.className = "kind";
+  kind.textContent = p.kind;
+
+  const name = document.createElement("h2");
+  name.textContent = p.name;
+
+  const desc = document.createElement("p");
+  desc.textContent = p.desc;
+
+  const link = document.createElement("a");
+  link.href = p.source;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = "참고 링크";
+
+  card.append(kind, name, desc, link);
+
+  card.addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
+    setActive(p.name, { pan: true });
+  });
+  card.addEventListener("keydown", (e) => {
+    if (e.target !== card) return;
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setActive(p.name, { pan: true });
+    }
+  });
+  return card;
+}
+
+function renderPlaces(region) {
   cardsEl.replaceChildren();
+  markers = new Map();
+  activeName = null;
+  if (markerLayer) markerLayer.clearLayers();
+
   const places = data.places.filter((p) => p.region === region);
 
   if (places.length === 0) {
@@ -27,38 +120,41 @@ function renderCards(region) {
   }
   statusEl.textContent = `${region} 추천 ${places.length}곳`;
 
+  const points = [];
   places.forEach((p) => {
-    const card = document.createElement("article");
-    card.className = "card";
-
-    const kind = document.createElement("span");
-    kind.className = "kind";
-    kind.textContent = p.kind;
-
-    const name = document.createElement("h2");
-    name.textContent = p.name;
-
-    const desc = document.createElement("p");
-    desc.textContent = p.desc;
-
-    const link = document.createElement("a");
-    link.href = p.source;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "참고 링크";
-
-    card.append(kind, name, desc, link);
+    const card = buildCard(p);
     cardsEl.appendChild(card);
+
+    let marker = null;
+    if (map && typeof p.lat === "number" && typeof p.lng === "number") {
+      marker = L.circleMarker([p.lat, p.lng], markerStyle(false)).addTo(markerLayer);
+      const pop = document.createElement("div");
+      const b = document.createElement("b");
+      b.textContent = p.name;
+      pop.append(b, document.createElement("br"), document.createTextNode(p.desc));
+      marker.bindPopup(pop);
+      marker.on("click", () => {
+        setActive(p.name);
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+      points.push([p.lat, p.lng]);
+    }
+    markers.set(p.name, { marker, card });
   });
+
+  if (map && points.length) {
+    map.fitBounds(points, { padding: [40, 40], maxZoom: 14 });
+  }
 }
 
 function select(region) {
   renderRegions(region);
-  renderCards(region);
+  renderPlaces(region);
 }
 
 async function init() {
   statusEl.textContent = "불러오는 중...";
+  initMap();
   try {
     const res = await fetch("data/places.json");
     if (!res.ok) throw new Error(res.status);
