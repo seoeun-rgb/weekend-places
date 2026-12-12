@@ -1,6 +1,7 @@
 {
   "regions": [
     "서울",
+    "성동구",
     "부산",
     "강릉",
     "제주"
@@ -59,6 +60,33 @@
       "source": "https://v.daum.net/v/tXXb2qDxQe",
       "lat": 37.6586301,
       "lng": 126.9780032
+    },
+    {
+      "region": "성동구",
+      "name": "서울숲",
+      "desc": "뚝섬 일대에 조성된 도심 속 생태 공원",
+      "kind": "공원",
+      "source": "https://mediahub.seoul.go.kr/archives/2010950",
+      "lat": 37.5435916,
+      "lng": 127.0447397
+    },
+    {
+      "region": "성동구",
+      "name": "응봉산",
+      "desc": "봄이면 개나리로 뒤덮이는 산",
+      "kind": "산",
+      "source": "https://mediahub.seoul.go.kr/archives/2010673",
+      "lat": 37.5474501,
+      "lng": 127.0293435
+    },
+    {
+      "region": "성동구",
+      "name": "살곶이다리",
+      "desc": "조선시대 현존 최장 다리",
+      "kind": "다리",
+      "source": "https://mediahub.seoul.go.kr/archives/1013843",
+      "lat": 37.553235,
+      "lng": 127.046474
     },
     {
       "region": "부산",
