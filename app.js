@@ -14,6 +14,9 @@ let map = null;
 let markerLayer = null;
 let markers = new Map(); // place.name -> { marker, card }
 let activeName = null;
+let indoorOnly = false;
+let current = { region: null, area: null };
+const indoorBtn = document.getElementById("indoor-btn");
 
 function initMap() {
   if (typeof L === "undefined") {
@@ -140,15 +143,18 @@ function renderPlaces(region, area) {
   if (markerLayer) markerLayer.clearLayers();
 
   const places = data.places.filter(
-    (p) => p.region === region && (!area || p.area === area)
+    (p) =>
+      p.region === region && (!area || p.area === area) && (!indoorOnly || p.indoor === true)
   );
   const label = area ? `${region} ${area}` : region;
 
   if (places.length === 0) {
-    statusEl.textContent = `${label}의 장소는 준비 중입니다.`;
+    statusEl.textContent = indoorOnly
+      ? `${label}의 실내 장소는 준비 중입니다.`
+      : `${label}의 장소는 준비 중입니다.`;
     return;
   }
-  statusEl.textContent = `${label} 추천 ${places.length}곳`;
+  statusEl.textContent = `${label} ${indoorOnly ? "실내 " : ""}추천 ${places.length}곳`;
 
   const points = [];
   places.forEach((p) => {
@@ -178,14 +184,24 @@ function renderPlaces(region, area) {
 }
 
 function select(region) {
+  current = { region, area: null };
   renderRegions(region);
   renderAreas(region, null);
   renderPlaces(region, null);
 }
 
 function selectArea(region, area) {
+  current = { region, area };
   renderAreas(region, area);
   renderPlaces(region, area);
+}
+
+if (indoorBtn) {
+  indoorBtn.addEventListener("click", () => {
+    indoorOnly = !indoorOnly;
+    indoorBtn.setAttribute("aria-pressed", String(indoorOnly));
+    if (current.region) renderPlaces(current.region, current.area);
+  });
 }
 
 async function init() {
