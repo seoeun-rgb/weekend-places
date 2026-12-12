@@ -116,6 +116,7 @@ function buildCard(p) {
 }
 
 function renderAreas(region, area) {
+  if (!areasEl) return; // 예전 index.html 이 저장돼 있어도 나머지 화면은 동작하게 한다.
   areasEl.replaceChildren();
   const list = (data.areas && data.areas[region]) || [];
   areasEl.hidden = list.length === 0;
@@ -191,7 +192,8 @@ async function init() {
   statusEl.textContent = "불러오는 중...";
   initMap();
   try {
-    const res = await fetch("data/places.json");
+    // 저장된 예전 데이터를 쓰지 않도록 매번 서버에 변경 여부를 확인한다.
+    const res = await fetch("data/places.json", { cache: "no-cache" });
     if (!res.ok) throw new Error(res.status);
     data = await res.json();
     statusEl.textContent = "지역을 골라 주세요.";
