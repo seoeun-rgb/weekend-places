@@ -188,6 +188,60 @@
       "source": "https://v.daum.net/v/BNW6Wxo953",
       "lat": 37.690286,
       "lng": 129.032254
+    },
+    {
+      "region": "제주",
+      "name": "성산일출봉",
+      "desc": "제주 동쪽 바다에 솟은 화산 언덕이자 일출 명소",
+      "kind": "명승지",
+      "source": "https://www.jeju.com/blog/spots-jeju-east-attractions",
+      "lat": 33.4588891,
+      "lng": 126.9408178
+    },
+    {
+      "region": "제주",
+      "name": "한라산",
+      "desc": "제주 한가운데 솟아 섬을 권역으로 나누는 기준이 되는 산",
+      "kind": "산",
+      "source": "https://www.jeju.com/blog/spots-jeju-attractions-by-region",
+      "lat": 33.361431,
+      "lng": 126.529419
+    },
+    {
+      "region": "제주",
+      "name": "협재해수욕장",
+      "desc": "제주 서부권을 대표하는 해변",
+      "kind": "해변",
+      "source": "https://www.jeju.com/blog/spots-jeju-attractions-by-region",
+      "lat": 33.395112,
+      "lng": 126.2402796
+    },
+    {
+      "region": "제주",
+      "name": "만장굴",
+      "desc": "유네스코 세계자연유산으로 일부 구간을 관람할 수 있는 동굴",
+      "kind": "동굴",
+      "source": "https://www.jeju.com/blog/spots-jeju-east-attractions",
+      "lat": 33.528254,
+      "lng": 126.7701281
+    },
+    {
+      "region": "제주",
+      "name": "천지연폭포",
+      "desc": "제주의 유명한 3대 폭포 중 하나",
+      "kind": "폭포",
+      "source": "https://kr.trip.com/blog/jeju-trip-guide/",
+      "lat": 33.2469271,
+      "lng": 126.5545282
+    },
+    {
+      "region": "제주",
+      "name": "섭지코지",
+      "desc": "해안 절벽을 따라 걷는 산책 명소",
+      "kind": "명승지",
+      "source": "https://www.jeju.com/blog/spots-jeju-east-attractions",
+      "lat": 33.424041,
+      "lng": 126.9307306
     }
   ],
   "areas": {
