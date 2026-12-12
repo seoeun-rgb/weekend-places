@@ -1,4 +1,5 @@
 const regionsEl = document.getElementById("regions");
+const areasEl = document.getElementById("areas");
 const cardsEl = document.getElementById("cards");
 const statusEl = document.getElementById("status");
 
@@ -114,19 +115,39 @@ function buildCard(p) {
   return card;
 }
 
-function renderPlaces(region) {
+function renderAreas(region, area) {
+  areasEl.replaceChildren();
+  const list = (data.areas && data.areas[region]) || [];
+  areasEl.hidden = list.length === 0;
+  if (list.length === 0) return;
+
+  [null, ...list].forEach((name) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "area-btn";
+    btn.textContent = name === null ? "전체" : name;
+    btn.setAttribute("aria-pressed", String(name === area));
+    btn.addEventListener("click", () => selectArea(region, name));
+    areasEl.appendChild(btn);
+  });
+}
+
+function renderPlaces(region, area) {
   cardsEl.replaceChildren();
   markers = new Map();
   activeName = null;
   if (markerLayer) markerLayer.clearLayers();
 
-  const places = data.places.filter((p) => p.region === region);
+  const places = data.places.filter(
+    (p) => p.region === region && (!area || p.area === area)
+  );
+  const label = area ? `${region} ${area}` : region;
 
   if (places.length === 0) {
-    statusEl.textContent = `${region}의 장소는 준비 중입니다.`;
+    statusEl.textContent = `${label}의 장소는 준비 중입니다.`;
     return;
   }
-  statusEl.textContent = `${region} 추천 ${places.length}곳`;
+  statusEl.textContent = `${label} 추천 ${places.length}곳`;
 
   const points = [];
   places.forEach((p) => {
@@ -157,7 +178,13 @@ function renderPlaces(region) {
 
 function select(region) {
   renderRegions(region);
-  renderPlaces(region);
+  renderAreas(region, null);
+  renderPlaces(region, null);
+}
+
+function selectArea(region, area) {
+  renderAreas(region, area);
+  renderPlaces(region, area);
 }
 
 async function init() {

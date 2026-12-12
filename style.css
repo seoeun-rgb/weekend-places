@@ -70,6 +70,37 @@ main {
   color: #fff;
 }
 
+.areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: -4px 0 16px;
+}
+
+.areas[hidden] { display: none; }
+
+.area-btn {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 4px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--khaki);
+  background: var(--khaki-bg);
+  color: var(--khaki-dark);
+  cursor: pointer;
+}
+
+.area-btn:hover { background: var(--khaki-light); }
+
+.area-btn[aria-pressed="true"] {
+  background: var(--khaki-dark);
+  border-color: var(--khaki-dark);
+  color: #fff;
+}
+
+.area-btn:focus-visible,
 .region-btn:focus-visible,
 .card:focus-visible,
 .card a:focus-visible {
