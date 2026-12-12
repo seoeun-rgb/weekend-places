@@ -100,6 +100,32 @@ main {
   color: #fff;
 }
 
+.filters {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 12px;
+}
+
+.filter-btn {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 4px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--khaki-dark);
+  background: #fff;
+  color: var(--khaki-dark);
+  cursor: pointer;
+}
+
+.filter-btn:hover { background: var(--khaki-light); }
+
+.filter-btn[aria-pressed="true"] {
+  background: var(--khaki-dark);
+  color: #fff;
+}
+
+.filter-btn:focus-visible,
 .area-btn:focus-visible,
 .region-btn:focus-visible,
 .card:focus-visible,

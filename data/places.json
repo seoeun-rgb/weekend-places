@@ -11,6 +11,7 @@
       "name": "경복궁",
       "desc": "조선 5대 궁궐 중 가장 먼저 지어진 궁궐",
       "kind": "궁궐",
+      "indoor": false,
       "source": "https://www.seoul.go.kr/story/seoulhistory/pc.html",
       "lat": 37.579754,
       "lng": 126.9766818
@@ -20,6 +21,7 @@
       "name": "창덕궁",
       "desc": "조선 왕들이 가장 오래 머문 궁궐",
       "kind": "궁궐",
+      "indoor": false,
       "source": "https://www.seoul.go.kr/story/seoulhistory/pc.html",
       "lat": 37.5823872,
       "lng": 126.9917013
@@ -29,6 +31,7 @@
       "name": "국립중앙박물관",
       "desc": "한국의 역사와 문화유산을 전시하는 박물관",
       "kind": "박물관",
+      "indoor": true,
       "source": "https://www.seoul.go.kr/story/seoulhistory/pc.html",
       "lat": 37.5239642,
       "lng": 126.9803144
@@ -38,6 +41,7 @@
       "name": "북촌한옥마을",
       "desc": "경복궁과 창덕궁 사이의 한옥 마을",
       "kind": "마을",
+      "indoor": false,
       "source": "https://www.seoul.go.kr/story/seoulhistory/pc.html",
       "lat": 37.5823919,
       "lng": 126.9858648
@@ -47,6 +51,7 @@
       "name": "남산서울타워",
       "desc": "남산 정상의 송신탑이자 전망 명소",
       "kind": "전망대",
+      "indoor": false,
       "source": "https://v.daum.net/v/tXXb2qDxQe",
       "lat": 37.5512692,
       "lng": 126.9882959
@@ -56,6 +61,7 @@
       "name": "북한산",
       "desc": "서울에서 가장 높은 산",
       "kind": "산",
+      "indoor": false,
       "source": "https://v.daum.net/v/tXXb2qDxQe",
       "lat": 37.6586301,
       "lng": 126.9780032
@@ -66,6 +72,7 @@
       "name": "서울숲",
       "desc": "뚝섬 일대에 조성된 도심 속 생태 공원",
       "kind": "공원",
+      "indoor": false,
       "source": "https://mediahub.seoul.go.kr/archives/2010950",
       "lat": 37.5435916,
       "lng": 127.0447397
@@ -76,6 +83,7 @@
       "name": "응봉산",
       "desc": "봄이면 개나리로 뒤덮이는 산",
       "kind": "산",
+      "indoor": false,
       "source": "https://mediahub.seoul.go.kr/archives/2010673",
       "lat": 37.5474501,
       "lng": 127.0293435
@@ -86,6 +94,7 @@
       "name": "살곶이다리",
       "desc": "조선시대 현존 최장 다리",
       "kind": "다리",
+      "indoor": false,
       "source": "https://mediahub.seoul.go.kr/archives/1013843",
       "lat": 37.553235,
       "lng": 127.046474
@@ -95,6 +104,7 @@
       "name": "해운대해수욕장",
       "desc": "부산을 대표하는 해변",
       "kind": "해변",
+      "indoor": false,
       "source": "https://www.wikitree.co.kr/articles/393423",
       "lat": 35.1591818,
       "lng": 129.1590295
@@ -104,6 +114,7 @@
       "name": "광안리해수욕장",
       "desc": "광안대교 야경으로 유명한 해변",
       "kind": "해변",
+      "indoor": false,
       "source": "https://kr.trip.com/blog/busan-trip/",
       "lat": 35.1508879,
       "lng": 129.1167806
@@ -113,6 +124,7 @@
       "name": "감천문화마을",
       "desc": "'부산의 마추픽추'로 불리는 문화 마을",
       "kind": "마을",
+      "indoor": false,
       "source": "https://www.wikitree.co.kr/articles/393423",
       "lat": 35.0963371,
       "lng": 129.0087897
@@ -122,6 +134,7 @@
       "name": "태종대",
       "desc": "바다 절벽 절경이 이어지는 영도 명승지",
       "kind": "명승지",
+      "indoor": false,
       "source": "https://www.wikitree.co.kr/articles/393423",
       "lat": 35.05851,
       "lng": 129.0876858
@@ -131,6 +144,7 @@
       "name": "해동용궁사",
       "desc": "부산을 대표하는 바닷가 사찰",
       "kind": "사찰",
+      "indoor": false,
       "source": "https://kr.trip.com/blog/busan-trip/",
       "lat": 35.1884335,
       "lng": 129.2229764
@@ -140,6 +154,7 @@
       "name": "경포해변",
       "desc": "긴 백사장이 펼쳐진 강릉 대표 해변",
       "kind": "해변",
+      "indoor": false,
       "source": "https://v.daum.net/v/BNW6Wxo953",
       "lat": 37.804475,
       "lng": 128.905296
@@ -149,6 +164,7 @@
       "name": "경포대",
       "desc": "경포호를 내려다보는 관동팔경 정자",
       "kind": "정자",
+      "indoor": false,
       "source": "https://lady.khan.co.kr/travel/article/201008041724011",
       "lat": 37.7949825,
       "lng": 128.8966364
@@ -158,6 +174,7 @@
       "name": "오죽헌",
       "desc": "신사임당과 율곡 이이가 태어난 고택",
       "kind": "고택",
+      "indoor": false,
       "source": "https://lady.khan.co.kr/travel/article/201008041724011",
       "lat": 37.7785596,
       "lng": 128.8777766
@@ -167,6 +184,7 @@
       "name": "선교장",
       "desc": "조선 사대부가의 99칸 전통 가옥",
       "kind": "고택",
+      "indoor": false,
       "source": "https://lady.khan.co.kr/travel/article/201008041724011",
       "lat": 37.7862044,
       "lng": 128.8847542
@@ -176,6 +194,7 @@
       "name": "안목해변 커피거리",
       "desc": "바다를 따라 카페가 늘어선 거리",
       "kind": "거리",
+      "indoor": false,
       "source": "https://www.wikitree.co.kr/articles/1130794",
       "lat": 37.773569,
       "lng": 128.945388
@@ -185,6 +204,7 @@
       "name": "정동진",
       "desc": "해돋이와 모래시계공원으로 알려진 바닷가",
       "kind": "해변",
+      "indoor": false,
       "source": "https://v.daum.net/v/BNW6Wxo953",
       "lat": 37.690286,
       "lng": 129.032254
@@ -194,6 +214,7 @@
       "name": "성산일출봉",
       "desc": "제주 동쪽 바다에 솟은 화산 언덕이자 일출 명소",
       "kind": "명승지",
+      "indoor": false,
       "source": "https://www.jeju.com/blog/spots-jeju-east-attractions",
       "lat": 33.4588891,
       "lng": 126.9408178
@@ -203,6 +224,7 @@
       "name": "한라산",
       "desc": "제주 한가운데 솟아 섬을 권역으로 나누는 기준이 되는 산",
       "kind": "산",
+      "indoor": false,
       "source": "https://www.jeju.com/blog/spots-jeju-attractions-by-region",
       "lat": 33.361431,
       "lng": 126.529419
@@ -212,6 +234,7 @@
       "name": "협재해수욕장",
       "desc": "제주 서부권을 대표하는 해변",
       "kind": "해변",
+      "indoor": false,
       "source": "https://www.jeju.com/blog/spots-jeju-attractions-by-region",
       "lat": 33.395112,
       "lng": 126.2402796
@@ -221,6 +244,7 @@
       "name": "만장굴",
       "desc": "유네스코 세계자연유산으로 일부 구간을 관람할 수 있는 동굴",
       "kind": "동굴",
+      "indoor": false,
       "source": "https://www.jeju.com/blog/spots-jeju-east-attractions",
       "lat": 33.528254,
       "lng": 126.7701281
@@ -230,6 +254,7 @@
       "name": "천지연폭포",
       "desc": "제주의 유명한 3대 폭포 중 하나",
       "kind": "폭포",
+      "indoor": false,
       "source": "https://kr.trip.com/blog/jeju-trip-guide/",
       "lat": 33.2469271,
       "lng": 126.5545282
@@ -239,6 +264,7 @@
       "name": "섭지코지",
       "desc": "해안 절벽을 따라 걷는 산책 명소",
       "kind": "명승지",
+      "indoor": false,
       "source": "https://www.jeju.com/blog/spots-jeju-east-attractions",
       "lat": 33.424041,
       "lng": 126.9307306
