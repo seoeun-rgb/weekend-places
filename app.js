@@ -20,7 +20,12 @@ function initMap() {
       "지도를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.";
     return;
   }
-  map = L.map("map", { scrollWheelZoom: false }).setView([36.3, 128], 7);
+  // 터치 기기에서는 한 손가락 드래그가 페이지 스크롤과 겹치지 않도록 지도 이동을 끈다.
+  // 확대/축소 버튼과 두 손가락 확대는 그대로 쓸 수 있다.
+  map = L.map("map", {
+    scrollWheelZoom: false,
+    dragging: !L.Browser.mobile,
+  }).setView([36.3, 128], 7);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 18,
     attribution:
@@ -50,6 +55,9 @@ function setActive(name, { pan } = {}) {
     }
   });
   const entry = markers.get(name);
+  if (pan && window.matchMedia("(max-width: 760px)").matches) {
+    document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
   if (entry && entry.marker && map) {
     if (pan) map.flyTo(entry.marker.getLatLng(), Math.max(map.getZoom(), 13), { duration: 0.6 });
     entry.marker.openPopup();
