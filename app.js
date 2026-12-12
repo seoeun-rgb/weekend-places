@@ -99,6 +99,16 @@ function buildCard(p) {
   link.rel = "noopener noreferrer";
   link.textContent = "참고 링크";
 
+  if (p.image) {
+    const img = document.createElement("img");
+    img.className = "card-img";
+    img.src = p.image;
+    img.alt = `${p.name} 사진`;
+    img.loading = "lazy";
+    img.addEventListener("error", () => img.remove());
+    card.append(img);
+  }
+
   card.append(kind, name, desc, link);
 
   card.addEventListener("click", (e) => {

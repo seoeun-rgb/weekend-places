@@ -150,6 +150,15 @@ main {
   box-shadow: 0 2px 8px rgba(60, 60, 30, 0.25);
 }
 
+.card-img {
+  width: calc(100% + 36px);
+  margin: -16px -18px 6px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+  background: var(--khaki-light);
+}
+
 .card h2 {
   margin: 0;
   font-size: 1.1rem;
